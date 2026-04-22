@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Danh sách đơn thuốc</h2>
+
+<form action="/prescriptions/search">
+    <input name="code" placeholder="Mã bệnh nhân">
+    <button>Tìm</button>
+</form>
+
+<a href="/prescriptions/create">Thêm mới</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Mã BN</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="p : ${list}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.patientCode}"></td>
+        <td>
+            <a th:href="@{/prescriptions/delete/{id}(id=${p.id})}">Xóa</a>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<h2>Thêm đơn thuốc</h2>
+<form action="/prescriptions/save" method="post">
+    <input name="patientCode" placeholder="Mã bệnh nhân"/>
+    <h3>Chi tiết</h3>
+    <input name="details[0].medicineName" placeholder="Tên thuốc"/>
+    <input name="details[0].quantity" type="number"/>
+    <button>Lưu</button>
+</form>
+</body>
+</html>
